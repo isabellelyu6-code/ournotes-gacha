@@ -115,7 +115,8 @@ select,input{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;bor
 .ct{position:relative;height:var(--h);aspect-ratio:3/4;flex:none;padding:0;border-radius:8px;overflow:hidden;border:3px solid var(--fr);background:linear-gradient(170deg,var(--c),#161b3a);box-shadow:0 6px 14px #0007;transition:transform .15s}
 .ct:hover{transform:translateY(-3px)}
 .ct.s{aspect-ratio:16/9}
-.ct.R{--fr:#9fc6ff}.ct.SR{--fr:#ffcf4d}.ct.SSR,.ct.BD{--fr:#fff;box-shadow:0 0 0 2px #ff8fd0,0 0 16px #ff8fd099}
+.ct.R{--fr:#9fc6ff}.ct.SR{--fr:#ffcf4d}.ct.SSR,.ct.BD{--fr:#ffd9f0;box-shadow:0 0 0 1px #ff8fd0,0 4px 12px #0007}
+.ct.off{box-shadow:none;border-color:#ffffff30}
 .ct>img.im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .ct .ri{position:absolute;left:4px;top:4px;height:22px;z-index:2;filter:drop-shadow(0 0 3px #000)}
 .ct .ti{position:absolute;right:4px;top:4px;width:22px;z-index:2}
@@ -125,6 +126,22 @@ select,input{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;bor
 .ct .cap b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ct.off>img.im{filter:grayscale(1) brightness(.35)}
 .ct .nw{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:44px;z-index:2}
+.faces{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.faces button{flex:none;width:44px;height:44px;border-radius:50%;padding:0;overflow:hidden;border:2px solid transparent;background:var(--c,#232b5c);font-size:12px;font-weight:700}
+.faces button:first-child{width:auto;padding:0 14px;border-radius:99px;background:#232b5c}
+.faces button img{width:100%;height:100%;object-fit:cover}
+.faces button.on{border-color:#5ff2ff;box-shadow:0 0 8px #5ff2ff}
+.sec{margin:6px 0 18px}
+.sec h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px}
+.sec h4 img{height:26px}
+.sec h4 span{font:600 13px Outfit;color:var(--mute)}
+.rtab{width:100%;border-collapse:collapse;font-size:14px}
+.rtab th{font-size:12px;color:var(--mute);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.rtab td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rtab tr.top td{background:linear-gradient(90deg,#ff7ac022,transparent 60%)}
+.rtab .rk{height:22px}.rtab .tn{width:38px;height:50px;object-fit:cover;border-radius:5px;display:block}
+.rtab .tn.s{width:64px;height:36px}
+.rtab time{color:var(--mute);font-size:12px;white-space:nowrap}
 .viewer{display:flex;flex-direction:column;align-items:center;gap:10px}
 .viewer .big{position:relative;max-width:100%;max-height:62vh;border-radius:10px;overflow:hidden;border:3px solid var(--fr)}
 .viewer .big img{display:block;max-width:100%;max-height:62vh}
@@ -179,7 +196,7 @@ select,input{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;bor
 .pen{position:relative;width:16px;height:var(--h);transform-origin:50% 100%;animation:wave .8s ease-in-out infinite alternate;animation-delay:var(--d);z-index:1}
 .pen i{position:absolute;left:2px;right:2px;top:0;bottom:22%;border-radius:6px;background:linear-gradient(90deg,var(--pl),#fff 50%,var(--pl));box-shadow:0 0 12px 4px var(--pl),0 0 28px 8px color-mix(in srgb,var(--pl) 50%,transparent);transition:background .8s,box-shadow .8s}
 .pen::after{content:"";position:absolute;left:3px;right:3px;bottom:0;height:24%;border-radius:2px;background:#111}
-.heads{position:absolute;left:0;right:0;bottom:0;height:14%;z-index:2;background:radial-gradient(ellipse 30px 34px at 50% 100%,#08070f 98%,transparent 100%) 0 0/70px 100% repeat-x,linear-gradient(transparent 55%,#08070f 56%);opacity:0;transition:opacity .6s}
+.heads{position:absolute;left:0;right:0;bottom:0;height:14%;z-index:2;background:radial-gradient(ellipse 28px 40px at 50% 100%,#08070f 97%,#08070f00 100%) 0 0/64px 100% repeat-x;opacity:0;transition:opacity .6s}
 .bscreen{position:absolute;left:50%;top:14%;width:min(46vw,560px);aspect-ratio:16/8;transform:translateX(-50%);border-radius:10px;background:#0c0a1e;border:6px solid #2a2840;box-shadow:0 0 0 2px #4a4860,0 0 60px 10px color-mix(in srgb,var(--sp) 50%,transparent);opacity:0;transition:opacity .8s,box-shadow 1s;display:grid;place-items:center;overflow:hidden}
 .bscreen img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 0 14px #fff6)}
 .bscreen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 4px)}
@@ -345,9 +362,11 @@ select,input{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;bor
       <select id="cKind" aria-label="类别"><option value="m">成员</option><option value="s">留影</option></select>
       <select id="cBand" aria-label="乐队"></select>
       <select id="cRar" aria-label="稀有度"><option value="">全部稀有度</option><option>SSR</option><option>BD</option><option>SR</option><option>R</option></select>
+      <button class="btn" id="cOwn" aria-pressed="false">只看已拥有</button>
       <div class="prog"><i id="cProg"></i></div><span class="num" id="cPct"></span>
     </div>
-    <div class="row" id="cgrid"></div>
+    <div class="faces" id="cFaces"></div>
+    <div id="cgrid"></div>
   </section>
   <section class="view" id="v-x" hidden>
     <div class="panel">
@@ -386,7 +405,7 @@ select,input{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;bor
   </section>
   <section class="view" id="v-r" hidden>
     <div class="stats" id="stats"></div>
-    <div class="panel" style="margin-top:14px"><h3>最近出货（SR 以上）</h3><ul class="hist" id="hist"></ul></div>
+    <div class="panel" style="margin-top:14px"><div class="filters"><h3 style="margin:0 auto 0 0">招募记录（SR 以上）</h3><select id="hB" aria-label="卡池"></select><select id="hR" aria-label="稀有度"><option value="">SR 以上</option><option value="top">只看 SSR</option></select></div><div style="overflow-x:auto"><table class="rtab"><thead><tr><th>稀有度</th><th></th><th>卡名</th><th>卡池</th><th>时间</th></tr></thead><tbody id="hist"></tbody></table></div></div>
     <div class="sub"><button class="btn" id="reset">清空存档</button></div>
   </section>
 </main>
@@ -620,7 +639,7 @@ function doPull(n,silent){
   for(let i=0;i<n;i++){
     const key=roll(b,n===10&&i===9);const x=card(key);
     const isNew=!st.own[key];st.own[key]=(st.own[key]||0)+1;
-    st.tot++;if(isTop(x)){st.ssr++;if(x.k==='m')st.ssrM++}
+    st.tot++;st.since=(st.since||0)+1;if(isTop(x)){st.ssr++;st.since=0;if(x.k==='m')st.ssrM++}
     if(x.r!=='R')st.hist.unshift([Date.now(),cur,key]);
     res.push({key,x,isNew});
   }
@@ -733,13 +752,16 @@ function until(){
 
 /* ===== 图鉴 / 交换所 / 记录 ===== */
 function allKeys(k){return k==='m'?[...range(1,62),64,65,66,68,69,71,72,73,75,76,77,79,80,82,83,84].filter(i=>M[i]).map(i=>'m'+i):Object.keys(S).map(i=>'s'+i)}
+let cChar=0,cOwn=false;
 function renderCol(){
-  const k=$('#cKind').value,bd=+$('#cBand').value,r=$('#cRar').value,order={BD:0,SSR:1,SR:2,R:3};
-  const keys=allKeys(k).filter(key=>{const x=card(key);return(!bd||bandOf(x.c)===bd)&&(!r||x.r===r)}).sort((a,b)=>order[card(a).r]-order[card(b).r]||card(b).id-card(a).id);
-  const own=keys.filter(x=>st.own[x]).length;
-  $('#cProg').style.width=(keys.length?own/keys.length*100:0)+'%';$('#cPct').textContent=`${own}/${keys.length}`;
-  $('#cgrid').style.setProperty('--h',k==='s'?(innerWidth<820?'110px':'140px'):'');
-  $('#cgrid').innerHTML=keys.map(x=>ctile(x,{off:1,cnt:1})).join('');
+  const k=$('#cKind').value,bd=+$('#cBand').value,r=$('#cRar').value;
+  $('#cFaces').innerHTML=`<button class="${cChar?'':'on'}" data-cf="0">全部</button>`+range(1,25).filter(c=>!bd||bandOf(c)===bd).map(c=>`<button class="${cChar===c?'on':''}" data-cf="${c}" title="${CH[c][0]}" style="--c:${CH[c][1]}"><img src="${face(c)}" alt="${CH[c][0]}"></button>`).join('');
+  const all=allKeys(k).filter(key=>{const x=card(key);return(!bd||bandOf(x.c)===bd)&&(!r||x.r===r)&&(!cChar||x.c===cChar)});
+  const own=all.filter(x=>st.own[x]).length;
+  $('#cProg').style.width=(all.length?own/all.length*100:0)+'%';$('#cPct').textContent=`${own}/${all.length}`;
+  const h=k==='s'?(innerWidth<820?'96px':'130px'):'';
+  $('#cgrid').innerHTML=['BD','SSR','SR','R'].map(rr=>{const ks=all.filter(x=>card(x).r===rr&&(!cOwn||st.own[x])).sort((a,b)=>card(b).id-card(a).id);if(!ks.length)return '';const o=ks.filter(x=>st.own[x]).length;return `<div class="sec"><h4><img src="${rr==='BD'?rarLast('BD'):ASSET.rIcon[rr]}" alt="">${rr==='BD'?'生日':rr}<span>${o}/${ks.length}</span></h4><div class="row" style="${h?'--h:'+h:''}">${ks.map(x=>ctile(x,{off:1,cnt:1})).join('')}</div></div>`}).join('')||'<p class="note">没有符合条件的卡。</p>';
+  $('#cOwn').classList.toggle('hi',cOwn);
 }
 function renderEx(){
   const b=BB[+$('#xBanner').value],pt=st.pt[b.id]||0;$('#xPt').textContent=pt;
@@ -748,8 +770,11 @@ function renderEx(){
 }
 function renderRec(){
   const exp=st.tot*.09,luck=exp?st.ssr/exp:0;
-  $('#stats').innerHTML=`<div>总招募<b class="num">${st.tot}</b></div><div>花费星钻<b class="num">${st.spent.toLocaleString()}</b></div><div>SSR（含留影）<b class="num">${st.ssr}</b>期望 ${exp.toFixed(1)}</div><div>SSR 成员<b class="num">${st.ssrM}</b></div><div>欧气指数<b class="num">${exp?Math.round(luck*100):'—'}</b>${!exp?'':luck>=1.3?'欧皇降临':luck>=1?'略欧':luck>=.7?'正常发挥':'非酋，抱抱'}</div><div>收集成员<b class="num">${allKeys('m').filter(k=>st.own[k]).length}/${allKeys('m').length}</b></div>`;
-  $('#hist').innerHTML=st.hist.slice(0,120).map(([t,bid,key])=>{const x=card(key);return `<li><img class="th" src="${x.k==='m'?memImg(x.id,'thumbnail'):snapImg(x.id,'thumbnail')}" alt=""><span><b>${x.r} · ${x.t}</b><br><small class="note">${who(x)} · ${BB[bid]?BB[bid].n:''}</small></span><time>${fmt(new Date(t))}</time></li>`}).join('')||'<li class="note">还没有 SR 以上的记录。</li>';
+  $('#stats').innerHTML=`<div>总招募<b class="num">${st.tot}</b></div><div>花费星钻<b class="num">${st.spent.toLocaleString()}</b></div><div>SSR（含留影）<b class="num">${st.ssr}</b>期望 ${exp.toFixed(1)}</div><div>SSR 成员<b class="num">${st.ssrM}</b></div><div>欧气指数<b class="num">${exp?Math.round(luck*100):'—'}</b>${!exp?'':luck>=1.3?'欧皇降临':luck>=1?'略欧':luck>=.7?'正常发挥':'非酋，抱抱'}</div><div>距上次 SSR<b class="num">${st.since||0} 抽</b>${(st.since||0)>=50?'快来了！':'继续加油'}</div><div>收集成员<b class="num">${allKeys('m').filter(k=>st.own[k]).length}/${allKeys('m').length}</b></div>`;
+  if(!$('#hB').options.length)$('#hB').innerHTML='<option value="">全部卡池</option>'+B.map(b=>`<option value="${b.id}">${b.n}</option>`).join('');
+  const fb=+$('#hB').value,fr=$('#hR').value;
+  const rows=st.hist.filter(([t,bid,key])=>(!fb||bid===fb)&&(!fr||isTop(card(key)))).slice(0,200);
+  $('#hist').innerHTML=rows.map(([t,bid,key])=>{const x=card(key);return `<tr class="${isTop(x)?'top':''}" data-k="${key}" style="cursor:pointer"><td><img class="rk" src="${x.r==='BD'?rarLast('BD'):ASSET.rIcon[x.r]}" alt="${x.r}"></td><td><img class="tn ${x.k}" src="${x.k==='m'?memImg(x.id,'thumbnail'):snapImg(x.id,'thumbnail')}" alt=""></td><td><b>${x.t}</b><br><span class="note">${who(x)} · ${x.k==='m'?'成员':'留影'}</span></td><td class="note">${BB[bid]?BB[bid].n:''}</td><td><time>${fmt(new Date(t))}</time></td></tr>`}).join('')||'<tr><td colspan="5" class="note">还没有记录。</td></tr>';
 }
 function modal(h){$('#mbox').innerHTML=h;$('#modal').hidden=false}
 function go(v){document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);({c:renderCol,x:()=>{$('#xBanner').value=cur;renderEx()},r:renderRec,g:renderBanner,f:renderFun})[v]();scrollTo(0,0)}
@@ -775,7 +800,10 @@ $('#daily').onclick=()=>{const d=new Date().toDateString();if(st.daily===d){toas
 $('#setBtn').onclick=()=>modal(`<h3>设置</h3><p><label>门票上的名字（NAME）<br><input id="pname" value="${(st.name||'').replace(/[&<>"]/g,'')}" maxlength="16"></label></p><p class="note">推し：她的 SSR 登场时有专属演出，卡上标 ♥。</p><div class="opick">${range(1,25).map(c=>`<button data-oshi="${c}" class="${st.oshi===c?'on':''}"><img src="${face(c)}" alt="" style="background:${CH[c][1]}">${CH[c][0]}</button>`).join('')}<button data-oshi="0">不设置</button></div><div class="sub"><button class="btn hi" data-close>完成</button></div>`);
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
 $('#cBand').innerHTML='<option value="0">全部乐队</option>'+Object.entries(BANDS).map(([i,n])=>`<option value="${i}">${n}</option>`).join('');
-['#cKind','#cBand','#cRar'].forEach(s=>$(s).onchange=renderCol);
+['#cKind','#cBand','#cRar'].forEach(s=>$(s).onchange=()=>{if(s==='#cBand')cChar=0;renderCol()});
+$('#hB').onchange=renderRec;$('#hR').onchange=renderRec;
+$('#cOwn').onclick=()=>{cOwn=!cOwn;renderCol()};
+$('#cFaces').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;cChar=+b.dataset.cf;renderCol()});
 $('#xBanner').innerHTML=B.map(b=>`<option value="${b.id}">${b.n} 交换所</option>`).join('');
 $('#xBanner').onchange=renderEx;
 $('#xlist').addEventListener('click',e=>{const t=e.target.closest('[data-ex]');if(!t)return;const bid=+$('#xBanner').value,key=t.dataset.ex,c=+t.dataset.c;if((st.pt[bid]||0)<c)return;st.pt[bid]-=c;st.own[key]=(st.own[key]||0)+1;st.exd[bid+key]=(st.exd[bid+key]||0)+1;st.hist.unshift([Date.now(),bid,key]);save();head();renderEx();toast('交换成功：'+card(key).t)});
