@@ -174,12 +174,16 @@ select,input{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;bor
 #ov.ph-stage .spots{opacity:1}
 .spot{position:absolute;top:-10%;width:40vw;height:125%;left:var(--x);transform-origin:50% 0;background:linear-gradient(180deg,color-mix(in srgb,var(--sp) 90%,transparent),transparent 85%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);mix-blend-mode:screen;opacity:.55;animation:sweep 2.6s ease-in-out infinite alternate;animation-delay:var(--d);transition:background 1s}
 @keyframes sweep{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
-.crowd{position:absolute;left:-2%;right:-2%;bottom:-4%;height:36%;display:flex;justify-content:space-around;align-items:flex-end;opacity:0;transition:opacity .6s}
+.crowd{position:absolute;left:-2%;right:-2%;bottom:4%;height:42%;display:flex;justify-content:space-around;align-items:flex-end;opacity:0;transition:opacity .6s}
 #ov.ph-stage .crowd{opacity:1}
-.pen{position:relative;width:12px;height:var(--h);transform-origin:50% 100%;animation:wave .8s ease-in-out infinite alternate;animation-delay:var(--d);z-index:1}
+.pen{position:relative;width:16px;height:var(--h);transform-origin:50% 100%;animation:wave .8s ease-in-out infinite alternate;animation-delay:var(--d);z-index:1}
 .pen i{position:absolute;left:2px;right:2px;top:0;bottom:22%;border-radius:6px;background:linear-gradient(90deg,var(--pl),#fff 50%,var(--pl));box-shadow:0 0 12px 4px var(--pl),0 0 28px 8px color-mix(in srgb,var(--pl) 50%,transparent);transition:background .8s,box-shadow .8s}
 .pen::after{content:"";position:absolute;left:3px;right:3px;bottom:0;height:24%;border-radius:2px;background:#111}
-.heads{position:absolute;left:-2%;right:-2%;bottom:-2%;height:16%;z-index:2;background:radial-gradient(circle at 50% 100%,#07060f 0 58%,transparent 60%) 0 100%/64px 100% repeat-x,radial-gradient(circle at 50% 100%,#0d0b1a 0 58%,transparent 60%) 32px 30%/64px 80% repeat-x;opacity:0;transition:opacity .6s}
+.heads{position:absolute;left:0;right:0;bottom:0;height:14%;z-index:2;background:radial-gradient(ellipse 30px 34px at 50% 100%,#08070f 98%,transparent 100%) 0 0/70px 100% repeat-x,linear-gradient(transparent 55%,#08070f 56%);opacity:0;transition:opacity .6s}
+.bscreen{position:absolute;left:50%;top:14%;width:min(46vw,560px);aspect-ratio:16/8;transform:translateX(-50%);border-radius:10px;background:#0c0a1e;border:6px solid #2a2840;box-shadow:0 0 0 2px #4a4860,0 0 60px 10px color-mix(in srgb,var(--sp) 50%,transparent);opacity:0;transition:opacity .8s,box-shadow 1s;display:grid;place-items:center;overflow:hidden}
+.bscreen img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 0 14px #fff6)}
+.bscreen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 4px)}
+#ov.ph-stage .bscreen{opacity:1}
 #ov.ph-stage .heads{opacity:1}
 @keyframes wave{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
 /* 手机门票 */
@@ -391,7 +395,7 @@ select,input{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;bor
   <div class="room" id="room"><div class="wall" id="wall"></div><div class="floor"></div></div>
   <div class="sky"></div><div class="stars"></div>
   <div class="spots"><div class="spot" style="--x:-6%;--d:0s"></div><div class="spot" style="--x:30%;--d:-.9s"></div><div class="spot" style="--x:64%;--d:-1.7s"></div></div>
-  <div class="crowd" id="crowd"></div><div class="heads"></div>
+  <div class="bscreen"><img id="bsLogo" alt=""></div><div class="crowd" id="crowd"></div><div class="heads"></div>
   <div class="phone" id="phone"><div class="scr">
     <div class="sb"><span>17:00</span><span>▂▄▆ ◔ ▭</span></div>
     <div class="tabs"><span>⌂</span><span class="tk">🎟<em id="tkN">10</em></span><span>◯</span></div>
@@ -640,7 +644,7 @@ const waitTap=auto=>new Promise(r=>{if(skipping)return r();let t;const done=()=>
 function waitSwipe(){return new Promise(r=>{if(skipping)return r();let p0=null;const dn=e=>{p0=[e.clientX,e.clientY]},up=e=>{if(p0){const dx=e.clientX-p0[0],dy=e.clientY-p0[1];if(dx>30||(Math.abs(dx)<8&&Math.abs(dy)<8)){off();r()}}p0=null},off=()=>{ov.removeEventListener('pointerdown',dn);ov.removeEventListener('pointerup',up)};ov.addEventListener('pointerdown',dn);ov.addEventListener('pointerup',up);waiters.push(()=>{off();r()})})}
 $('#skip').addEventListener('pointerup',e=>{e.stopPropagation();skipping=true;flush()});
 $('#skip').addEventListener('pointerdown',e=>e.stopPropagation());
-$('#crowd').innerHTML=Array.from({length:Math.round(Math.min(48,innerWidth/26))},()=>`<span class="pen" style="--h:${80+Math.random()*80}px;--d:-${(Math.random()*.8).toFixed(2)}s;margin-bottom:${Math.random()*30}px"><i></i></span>`).join('');
+$('#crowd').innerHTML=Array.from({length:Math.round(Math.min(48,innerWidth/30))},()=>`<span class="pen" style="--h:${130+Math.random()*110}px;--d:-${(Math.random()*.8).toFixed(2)}s;margin-bottom:${Math.random()*30}px"><i></i></span>`).join('');
 ov.style.setProperty('--pm',`url(${ASSET.pen})`);
 const COL={blue:['#59a8ff','#bcd8ff'],yellow:['#ffd24d','#fff0b3'],pink:['#ff5c9d','#ffc1dc']};
 const setLight=(pen,spot)=>{ov.style.setProperty('--pl',COL[pen][0]);ov.style.setProperty('--sp',COL[spot||pen][1])};
@@ -663,7 +667,7 @@ async function play(res){
   $('#wall').innerHTML=B.slice(0,6).map(x=>`<img src="${memImg((x.pm[0]&&M[x.pm[0]].r!=='BD'?x.pm[0]:51+Math.floor(Math.random()*10)),'full')}" alt="">`).join('');
   const ph=$('#phone'),stp=$('#stamp'),tk=$('#tkt'),sw=$('#swp');
   ph.className='phone';tk.className='tkt'+(tGlow?' glow':'');stp.className='stampi'+(sGlow?' sp':'');stp.src=sGlow?ASSET.stampSp:ASSET.stamp;sw.className='swp';
-  $('#tkBn').style.setProperty('--tb',`url(${bannerImg(b)})`);$('#tkLogo').src=H+`Gacha/Logo/gacha_logo_${pad5(b.id)}.png`;
+  $('#tkBn').style.setProperty('--tb',`url(${bannerImg(b)})`);$('#tkLogo').src=H+`Gacha/Logo/gacha_logo_${pad5(b.id)}.png`;$('#bsLogo').src=$('#tkLogo').src;
   $('#tkTitle').textContent=b.n;$('#tkName').textContent=st.name||'Lyra';$('#tkN').textContent=res.length;
   $('#rv').hidden=true;$('#res').hidden=true;$('#hint').hidden=false;$('#skip').hidden=false;
   setLight('blue');tone(440,.12);
