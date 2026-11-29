@@ -296,6 +296,7 @@ select,input{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;bor
   <div class="crumb"><span>⌂</span>招募 · OurNotes 抽卡放映室</div>
   <div class="chip"><img class="si" alt=""><span class="lab">付费</span><span class="num v" id="paid">0</span></div>
   <div class="chip"><img class="si" alt=""><span class="num v" id="stars">0</span><button class="plus" id="topup" aria-label="补充星钻">+</button></div>
+  <button class="chip" id="infBtn" style="padding:3px 12px" aria-pressed="false">∞ 无限星钻</button>
   <button class="chip" id="setBtn"><img class="face" id="oshiFace" alt=""><span id="oshiName">设置</span></button>
   <button class="chip" id="sndBtn" aria-label="声音" style="padding:3px 10px">🔈</button>
 </header>
@@ -531,7 +532,7 @@ const fmt=d=>`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2
 const fmtJ=s=>s.slice(5,16).replace('-','/').replace('T',' ');
 const isLive=b=>{const n=new Date();return b.perm||(b.S<=n&&n<=b.E)};
 function head(){
-  $('#stars').textContent=st.stars.toLocaleString();$('#paid').textContent=st.paid.toLocaleString();$('#ptc').textContent=st.pt[cur]||0;
+  $('#stars').textContent=st.inf?'∞':st.stars.toLocaleString();const ib=$('#infBtn');ib.setAttribute('aria-pressed',st.inf?'true':'false');ib.style.background=st.inf?'linear-gradient(90deg,#ff7ac0,#a66bff,#5ff2ff)':'';ib.style.color=st.inf?'#fff':'';ib.textContent=st.inf?'∞ 无限星钻 开':'∞ 无限星钻';$('#paid').textContent=st.paid.toLocaleString();$('#ptc').textContent=st.pt[cur]||0;
   $('#oshiName').textContent=st.oshi?'推：'+CH[st.oshi][0]:'设置';const f=$('#oshiFace');if(st.oshi){f.src=face(st.oshi);f.style.display=''}else f.style.display='none';
   $('#sndBtn').textContent=st.snd?'🔊':'🔈';$('#fastBtn').textContent='动画：'+(st.fast?'快速':'完整');
 }
@@ -598,8 +599,8 @@ function odds(){
 /* ===== 抽卡 ===== */
 function doPull(n,silent){
   const b=BB[cur],cost=n*200;
-  if(st.stars<cost){toast('星钻不足，点右上角 + 补充');return null}
-  st.stars-=cost;st.spent+=cost;
+  if(!st.inf){if(st.stars<cost){toast('星钻不足，点右上角 + 补充，或打开「∞ 无限星钻」');return null}st.stars-=cost}
+  st.spent+=cost;
   const res=[];
   for(let i=0;i<n;i++){
     const key=roll(b,n===10&&i===9);const x=card(key);
@@ -707,10 +708,10 @@ function showResults(res){
 function until(){
   const k=$('#tgt').value;if(!k){toast('常驻池没有 UP 目标');return}
   const x=card(k),got=[];let n=0,hit=false;
-  while(!hit&&st.stars>=2000&&n<300){const r=doPull(10,true);n+=10;r.forEach(o=>{if(isTop(o.x))got.push(o);if(o.key===k)hit=true})}
+  while(!hit&&(st.inf||st.stars>=2000)&&n<(st.inf?2000:300)){const r=doPull(10,true);n+=10;r.forEach(o=>{if(isTop(o.x))got.push(o);if(o.key===k)hit=true})}
   renderBanner();
   const need=k[0]==='s'||x.r==='BD'?100:200;
-  modal(`<h3>${hit?'出货了！':'还没出…'}</h3><p>目标：${who(x)}「${x.t}」<br>共招募 <b class="num">${n}</b> 次，花费 <b class="num">${(n*200).toLocaleString()}</b> 星钻，本池 pt <b class="num">${st.pt[cur]||0}</b>${!hit&&(st.pt[cur]||0)>=need?'<br>pt 已够，可以去交换所直接兑换。':''}${!hit&&st.stars<2000?'<br>星钻不足，已停止。':''}</p><div class="row" style="--h:150px">${got.map(o=>ctile(o.key,{isNew:o.isNew})).join('')||'<p class="note">这次没有 SSR。</p>'}</div><div class="sub"><button class="btn hi" data-close>好</button></div>`);
+  modal(`<h3>${hit?'出货了！':'还没出…'}</h3><p>目标：${who(x)}「${x.t}」<br>共招募 <b class="num">${n}</b> 次，花费 <b class="num">${(n*200).toLocaleString()}</b> 星钻，本池 pt <b class="num">${st.pt[cur]||0}</b>${!hit&&(st.pt[cur]||0)>=need?'<br>pt 已够，可以去交换所直接兑换。':''}${!hit&&!st.inf&&st.stars<2000?'<br>星钻不足，已停止。':''}${!hit&&st.inf?'<br>已经抽了 2000 次还没出，先停一下～':''}</p><div class="row" style="--h:150px">${got.map(o=>ctile(o.key,{isNew:o.isNew})).join('')||'<p class="note">这次没有 SSR。</p>'}</div><div class="sub"><button class="btn hi" data-close>好</button></div>`);
 }
 
 /* ===== 图鉴 / 交换所 / 记录 ===== */
@@ -751,6 +752,7 @@ $('#histBtn').onclick=()=>go('r');$('#exBtn').onclick=()=>go('x');
 $('#until').onclick=until;$('#tgt').onchange=odds;
 $('#fastBtn').onclick=()=>{st.fast=st.fast?0:1;save();head()};
 $('#sndBtn').onclick=()=>{st.snd=st.snd?0:1;save();head();tone(660)};
+$('#infBtn').onclick=()=>{st.inf=st.inf?0:1;save();head();toast(st.inf?'已开启无限星钻，随便抽！':'已关闭无限星钻')};
 $('#topup').onclick=()=>{st.stars+=10000;st.topups++;save();head();toast('模拟补充 +10,000 星钻')};
 $('#daily').onclick=()=>{const d=new Date().toDateString();if(st.daily===d){toast('今天已经领过啦');return}st.daily=d;st.stars+=2500;save();head();toast('每日星钻 +2,500')};
 $('#setBtn').onclick=()=>modal(`<h3>设置</h3><p><label>门票上的名字（NAME）<br><input id="pname" value="${(st.name||'').replace(/[&<>"]/g,'')}" maxlength="16"></label></p><p class="note">推し：她的 SSR 登场时有专属演出，卡上标 ♥。</p><div class="opick">${range(1,25).map(c=>`<button data-oshi="${c}" class="${st.oshi===c?'on':''}"><img src="${face(c)}" alt="" style="background:${CH[c][1]}">${CH[c][0]}</button>`).join('')}<button data-oshi="0">不设置</button></div><div class="sub"><button class="btn hi" data-close>完成</button></div>`);
@@ -806,7 +808,7 @@ function fortune(){
 }
 function renderFun(){
   const b=BB[cur],keys=[...b.pm.map(i=>'m'+i),...b.ps.map(i=>'s'+i)];
-  if(!$('#pStar').value)$('#pStar').value=st.stars;if(!$('#pPaid').value)$('#pPaid').value=st.paid;
+  if(!$('#pStar').value)$('#pStar').value=st.inf?100000:st.stars;if(!$('#pPaid').value)$('#pPaid').value=st.paid;
   $('#pPt').value=st.pt[cur]||0;$('#pDays').value=Math.max(0,Math.ceil((b.E-new Date())/864e5));
   $('#pT').innerHTML=keys.map(k=>{const x=card(k);return `<option value="${k}">${x.k==='m'?'成员':'留影'} · ${who(x)}「${x.t}」</option>`}).join('');
   planCalc();drawCdf();fortune();
