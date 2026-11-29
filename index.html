@@ -420,7 +420,7 @@ const ASSET={
 const typeIcon=a=>GA+`UI/CardType-${ASSET.type[a]}.png`;
 const RFR={R:[31,'R/RarityR_'],SR:[40,'SR/RaritySR_'],SSR:[64,'SSR/RaritySSR_'],BD:[46,'BD/BD_icon']};
 const rarFrame=(r,i)=>GA+'2_Screen/Texture/Rarity/'+RFR[r][1]+String(i).padStart(5,'0')+'.png';
-const rarLast=r=>rarFrame(r,RFR[r][0]-1);
+const rarLast=r=>rarFrame(r,{R:24,SR:30,SSR:40,BD:35}[r]);
 const memImg=(id,part)=>H+`MemberCard/${id}/member_${part}.png`;
 const snapImg=(id,part)=>H+`SupportCard/${id}/snap_${part}.png`;
 const FACE='https://haneoka.org/public-media/';
