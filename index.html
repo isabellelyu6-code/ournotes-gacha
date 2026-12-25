@@ -671,6 +671,8 @@ const isTop=x=>x.r==='SSR'||x.r==='BD';
 
 
 
+
+
 /* ===== 存档 ===== */
 const KEY='ournotes-gacha-v1';
 const fresh=()=>({stars:30000,paid:0,own:{},pt:{},exd:{},hist:[],tot:0,spent:0,ssr:0,ssrM:0,daily:'',oshi:0,fast:0,snd:1,topups:0,name:'Lyra'});
@@ -1060,7 +1062,7 @@ function phoneHtml(b,n,holo){
   const lg=H+`Gacha/Logo/gacha_logo_${pad5(b.id)}(zh-Hans).png`,tx=`<div class="tx"><b>${b.n}</b>OPEN&nbsp; 17:00 &nbsp;&nbsp;START&nbsp; 18:00<br>ALL STANDING<div class="ln"></div>NAME<br><span class="nm2">${(st.name||'Lyra').replace(/[<>&]/g,'')}</span></div>`,bn=`<div class="bn"><i></i><img src="${lg}" alt=""></div>`;
   const po=B.filter(x=>x.pm.length).slice(0,5).map((x,i)=>`<img class="po" style="left:${[0,11.5,18.2,24.9,66][i]}%;${i===0?'width:9%;height:32%;top:17%;':''}" src="${memImg(x.pm[0],'thumbnail')}" alt="">`).join('');
   return `<div class="corr lay" style="--noise:url(${ovT.noise})"><div class="cam" id="cam"><div class="w3"></div><div class="w1"></div><div class="w2"></div><div class="fl"></div>${po}</div><div class="drs" id="drs"><i></i><i></i></div></div>
-  <div class="phone" id="phone" style="--pt:url(${ovT.phone});--tb:url('${bannerImg(b)}');--soff:url(${ovT.soff});--son:url(${ovT.son})"><div class="scr"><div class="bdg" id="bdg">${n}</div><div class="pgs">
+  <div class="phone" id="phone" style="${(k=>k<1?`scale:${k};translate:0 ${-930*(1-k)}px;`:"")(SH/1290)}--pt:url(${ovT.phone});--tb:url('${bannerImg(b)}');--soff:url(${ovT.soff});--son:url(${ovT.son})"><div class="scr"><div class="bdg" id="bdg">${n}</div><div class="pgs">
     <div class="pg" id="pgA"><div class="yt">✦ Your Ticket</div><div class="tkt a ${holo?'holo':''}">${bn}${tx}</div><div class="swp" id="swp"><div class="off" id="swOff">SWIPE<span>${`<img src="${ovT.arr}" alt="">`.repeat(3)}</span></div><div class="on" id="swOn">LIVE START!!</div></div></div>
     <div class="pg" id="pgB" style="transform:translateX(1100px)"><div class="tkt b ${holo?'holo':''}">${bn}${tx}<img class="stampi" id="stamp" alt=""></div></div></div></div></div>`;
 }
